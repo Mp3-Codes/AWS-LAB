@@ -1,0 +1,181 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[
+a4paper,
+left=1.5in,
+right=1.5in,
+top=1.5in,
+bottom=1.5in
+]{geometry}
+
+\usepackage{setspace}
+
+\setstretch{1.1}
+
+\title{\textbf{Experiment No. 2}\\
+From Classical Music to Digital Music}
+
+\author{
+AAYUSH SRIVASTAVA\\
+PRN: 26070521100\\
+}
+
+\date{}
+
+
+\begin{document}
+
+\maketitle
+
+\pagenumbering{arabic}
+
+\section{Introduction}
+
+Music has always been an important part of human culture. Different
+cultures have developed their own styles, instruments and methods of
+performance. Indian classical music is one example of a traditional
+music system where melody, rhythm and practice are very important.
+
+Earlier, music was mainly experienced through live performances.
+Technology changed this by allowing performances to be recorded and
+played again. With computers, musicians can now record, edit and
+produce music using digital software.
+
+\section{Classical Music}
+
+Classical music is based on musical traditions that have developed over
+many years. Indian classical music includes both vocal and
+instrumental traditions.
+
+Vocal music mainly uses the human voice, where pitch, rhythm and
+expression are important. Instrumental music uses instruments that
+have their own sound and playing techniques.
+
+Learning classical music usually requires regular practice and
+guidance. Technology can support this learning by allowing students
+to listen to performances repeatedly.
+
+\section{From Live Performance to Recording}
+
+Before recording technology became common, a performance could mainly
+be heard at the place where it was performed. Recording changed this
+by allowing sound to be stored.
+
+A recorded performance can be played multiple times. This is useful
+for both listeners and musicians. Musicians can listen to their own
+performances and identify areas where they can improve.
+
+Recording also made it possible to preserve older musical
+performances.
+
+\section{From Analog to Digital Music}
+
+Early recording systems used analog methods. Magnetic tape was widely
+used for recording and storing sound.
+
+Later, computers introduced digital audio. In digital recording, sound
+is converted into numerical data so that it can be stored and processed
+by a computer.
+
+Digital music has several advantages. Audio can be edited easily,
+multiple tracks can be combined and files can be stored and shared
+conveniently.
+
+\section{Digital Audio Workstation}
+
+A Digital Audio Workstation, or DAW, is software used for recording and
+producing music.
+
+A DAW can be used for:
+
+\begin{itemize}
+\item Recording audio
+\item Editing tracks
+\item Arranging music
+\item Mixing different sounds
+\end{itemize}
+
+For example, a musician can record vocals and guitar separately and
+then combine them in a DAW.
+
+This has made music production more accessible to individual
+musicians and students.
+
+\section{MIDI and Electronic Music}
+
+MIDI stands for Musical Instrument Digital Interface. It allows
+electronic instruments and computers to communicate musical
+information.
+
+MIDI can store information such as the note being played, its timing
+and its velocity. It is commonly used with electronic instruments and
+virtual instruments.
+
+Digital technology has therefore expanded the range of sounds that a
+musician can use.
+
+\section{Classical Music in the Digital Era}
+
+Classical music and digital technology can work together. A classical
+performance can be recorded using a microphone and stored as a digital
+file.
+
+Digital platforms also make it easier for musicians to share
+traditional music with a larger audience. Students can use recorded
+performances as additional learning material.
+
+Digital preservation is also useful because old recordings can be
+stored and accessed more easily.
+
+Technology does not necessarily change the musical tradition itself.
+It mainly provides new ways of recording, learning and sharing it.
+
+\section{Role of Artificial Intelligence}
+
+Artificial Intelligence is also becoming part of modern music
+technology. AI can be used for audio analysis, noise reduction,
+recommendations and some production tasks.
+
+However, AI is mainly a tool. The musician still decides what music to
+create and how it should sound.
+
+Human creativity, musical knowledge and performance are still
+important parts of music.
+
+\section{Advantages and Challenges}
+
+Digital music provides several advantages:
+
+\begin{itemize}
+\item Easy recording and storage
+\item Flexible editing
+\item Easy sharing and distribution
+\item Access to many digital instruments
+\end{itemize}
+
+There are also some challenges. Learning music production requires
+knowledge of software and equipment. Too much editing can also make a
+performance sound unnatural.
+
+Therefore, technology should be used as a support for musical
+creativity rather than as a replacement for musical skills.
+
+\section{Future of Music}
+
+Music technology will continue to develop. Computers, mobile devices
+and AI-based tools are likely to become more common in music
+production.
+
+At the same time, traditional musical skills such as rhythm, melody
+and expression will remain important.
+
+Future musicians may therefore need both musical knowledge and basic
+technical knowledge.
+
+\section*{Conclusion}
+
+Thus, we have successfully created a document using the \texttt{geometry}
+package with specified margin measurements and used different
+sections, subsections and text formatting commands as required.
+
+\end{document}
