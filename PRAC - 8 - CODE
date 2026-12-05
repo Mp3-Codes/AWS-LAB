@@ -1,0 +1,171 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+\definecolor{SITBlue}{RGB}{24, 62, 108}
+\definecolor{SITTeal}{RGB}{0, 128, 128}
+\definecolor{SoftSurface}{RGB}{244, 247, 251}
+
+\setbeamercolor{palette primary}{bg=SITBlue, fg=white}
+\setbeamercolor{palette secondary}{bg=SITTeal, fg=white}
+\setbeamercolor{palette tertiary}{bg=SITBlue, fg=white}
+\setbeamercolor{structure}{fg=SITBlue}
+\setbeamercolor{frametitle}{bg=SITBlue, fg=white}
+\setbeamercolor{block title}{bg=SITBlue, fg=white}
+\setbeamercolor{block body}{bg=SoftSurface, fg=black}
+
+\title[Practical No. 8: Lunar CBN]{Practical No. 8\\ AI-Enabled Crater-Based Navigation for Lunar Mapping}
+\author[A. Srivastava]{Aayush Srivastava}
+\institute[SIT Nagpur]{%
+  Symbiosis Institute of Technology\\
+  Wathoda, Nagpur, MH -- 440035, India%
+}
+\date{}
+
+\begin{document}
+
+% Slide 1: Title Slide
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Slide 2: Introduction & Motivation
+\begin{frame}{Introduction: Lunar Mapping \& Vision Navigation}
+  \begin{itemize}
+    \item \textbf{Renewed Lunar Exploration:} Scientific investigation, resource mapping, and sample return across orbiting, flyby, and landing modes.
+    \item \textbf{Terrain Absolute Navigation (TAN):} Estimates 6DoF pose (position and orientation) by matching camera observations against planetary maps.
+    \item \textbf{Mapping vs. Landing:} Lunar mapping involves sparse, off-nadir imagery, varied lighting, and year-long campaigns rather than short well-lit descents.
+  \end{itemize}
+\end{frame}
+
+% Slide 3: STELLA Pipeline Architecture
+\begin{frame}{STELLA End-to-End CBN Pipeline}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{abc5.jpg}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Core Modules}
+        \begin{itemize}
+          \item \textbf{CDA:} Mask R-CNN crater detection + ellipse fitting.
+          \item \textbf{CID:} Descriptor-less PECAN matching.
+          \item \textbf{CBPE:} Ellipse-based PnC pose solver.
+          \item \textbf{STELLA-OD:} Batch orbit determination back-end.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 4: Analysis of Crater Detection & Off-Nadir Geometry
+\begin{frame}{Analysis: ML Crater Detection \& Projection Geometry}
+  \begin{columns}[c]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{abc5.1.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item \textbf{Deep Learning Advantage:} CNN/Mask R-CNN approaches outperform handcrafted detectors under noise and lighting shifts.
+        \item \textbf{Data Bottleneck:} Real LRO NAC/WAC images are largely nadir and well-lit, motivating synthetic datasets.
+        \item \textbf{Non-Nadir Effect:} Rim ellipse centers diverge from true 3D crater disc centers at oblique angles.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 5: CRESENT+ Dataset
+\begin{frame}{CRESENT+ Dataset}
+  \begin{itemize}
+    \item \textbf{Simulation Setup:} Rendered via PANGU at 100 km altitude over four high-resolution lunar DEMs ($45^\circ \times 45^\circ$ regions).
+    \item \textbf{Viewing Angles:} Covers off-nadir angles from $20^\circ$ to $65^\circ$ in $5^\circ$ increments with ground-truth poses.
+    \item \textbf{Training \& Augmentation:} CDA trained exclusively on CRESENT+ using brightness, contrast, and flip augmentations to simulate extreme lighting.
+  \end{itemize}
+\end{frame}
+
+% Slide 6: CRESENT-365 Illumination & Crater Density
+\begin{frame}{CRESENT-365 \& Illumination Effects}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{abc5.2.jpg}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Key Observations}
+        \begin{itemize}
+          \item \textbf{Scale:} 15,283 images emulating a 365-day polar orbit at 100 km altitude.
+          \item \textbf{Low Illumination:} High solar angles ($80^\circ$--$90^\circ$) yield fewer detected craters.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 7: Crater Catalogue & Rim-Height Correction
+\begin{frame}{Crater Catalogue \& Rim-Height Alignment}
+  \begin{itemize}
+    \item \textbf{Robbins Catalogue:} Contains over 1 million catalogued craters, though incomplete for every visible image crater.
+    \item \textbf{Spherical Model Issue:} Missing rim-height data causes projected crater rims to misalign with true rims under a spherical Moon assumption.
+    \item \textbf{DEM Correction:} Adjusting crater center locations using median rim height from lunar DEMs improves ground-truth alignment.
+  \end{itemize}
+\end{frame}
+
+% Slide 8: Quantitative Results
+\begin{frame}{Experimental Results \& Error Reduction}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{abc5.3.jpg}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}
+        \item \textbf{CRESENT+:} STELLA-core achieves 315.89 m median position error, 189.97 m median surface error, and $0.01^\circ$ angular error.
+        \item \textbf{CRESENT-365:} Standalone CDA F1 shifts from 0.71 to 0.27; STELLA-core-6 balances accuracy and coverage.
+        \item \textbf{STELLA-OD:} Cuts average position error by 68.6\% (to 947.17 m) and surface error by 63.7\% (to 900.00 m).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 9: Summary Table
+\begin{frame}{Performance \& Operational Summary}
+  \small
+  \begin{tabularx}{\textwidth}{l X X}
+    \toprule
+    \textbf{Component / Mode} & \textbf{Key Finding} & \textbf{Limitation / Challenge} \\
+    \midrule
+    STELLA-core (CRESENT+) & 189.97 m median surface error; $0.01^\circ$ attitude error & High-error outliers inflate mean/RMS \\
+    Standalone CDA (CRESENT-365) & F1 = 0.27 across 15,283 year-long frames & Extreme lighting ($80^\circ$--$90^\circ$) \& unseen terrain \\
+    STELLA-core-6 & $\ge 6$ inlier matches improves reliability & Higher no-result rate on sparse frames \\
+    STELLA-OD & 900.00 m avg surface error; beats $\sim 6.7$ km radio & Sparsely cratered Lunar Maria regions \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+% Slide 10: Conclusion & References
+\begin{frame}{Conclusion \& Key References}
+  \begin{block}{Conclusion}
+    STELLA and CRESENT-365 establish a benchmark for long-duration lunar mapping CBN, achieving metre-level positioning and sub-degree attitude accuracy while identifying Lunar Maria and $80^\circ$--$90^\circ$ solar angles as challenging regimes.
+  \end{block}
+  \vspace{0.2cm}
+  \footnotesize
+  \textbf{References:}
+  \begin{enumerate}
+    \item McLeod et al., \emph{AI-enabled crater-based navigation for lunar mapping}, Astrodynamics, 10(3), 483--505 (2026).
+    \item McLeod et al., \emph{Evaluating geometric primitives for crater-based pose estimation}, Acta Astronautica, 238, 1311--1325 (2026).
+    \item Chng et al., \emph{Crater identification by perspective cone alignment}, Acta Astronautica, 224, 1--16 (2024).
+    \item Robbins, \emph{A new global database of lunar impact craters $>1\text{--}2\text{ km}$}, JGR: Planets, 124(4), 871--892 (2019).
+    \item He et al., \emph{Mask R-CNN}, ICCV, 2980--2988 (2017).
+  \end{enumerate}
+\end{frame}
+
+\end{document}
