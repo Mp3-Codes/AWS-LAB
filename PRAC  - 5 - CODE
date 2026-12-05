@@ -1,0 +1,218 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{doi}
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+
+% Remove Corresponding author / Contributing authors / Equal contribution footnotes
+\makeatletter
+\def\@corresp{}
+\def\@equalcont{}
+\def\corresp#1{}
+\def\equalcont#1{}
+\def\email#1{}
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\let\svthefootnote\thefootnote
+\newcommand\blankfootnote[1]{%
+  \let\thefootnote\relax\footnotetext{#1}%
+  \let\thefootnote\svthefootnote%
+}
+\makeatother
+
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}% 
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+
+\begin{document}
+
+\title[Article Title]{\centerline{}\vspace{0.3cm}AI-enabled crater-based navigation for lunar mapping}
+
+
+\author[1]{\fnm{Aayush} \sur{Srivastava}}
+\author[2]{\fnm{Akash} \sur{Maurya}}
+\author[3]{\fnm{Priyanshu} \sur{Pandey}}
+
+\affil[1,2,3]{\orgdiv{Symbiosis Institute of Technology}, \city{Wathoda}, \postcode{440035}, \state{Nagpur}, \country{India}}
+
+\abstract{Crater-based navigation (CBN) uses the ubiquitous impact craters of the Moon observed
+on images as natural landmarks to determine the six degrees of freedom (6DoF) pose
+of a spacecraft. To date, CBN has primarily been studied in the context of powered
+descent and landing. These missions are typically short in duration, with high-frequency
+imagery captured from a nadir viewpoint over well-lit terrain. In contrast, lunar mapping
+missions involve sparse, oblique imagery acquired under varying illumination conditions
+over potentially year-long campaigns, posing significantly greater challenges for pose
+estimation. We bridge this gap with STELLA—the first end-to-end CBN pipeline for
+long-duration lunar mapping. STELLA combines a mask R-CNN-based crater detector, a
+descriptor-less crater identification module, a robust perspective-n-crater pose solver, and a
+batch orbit determination back-end.}
+
+\maketitle
+
+\section{Introduction}\label{sec1}
+
+
+Lunar exploration has gained renewed momentum, with missions targeting a range of objectives including
+scientific investigation [1, 2], resource mapping [3], and sample return [4]. These missions span different operational modes, such as flybys, orbiting, and landing.
+Across these diverse mission types, achieving high-precision localisation is critical for mission success. Vision-based localisation systems are becoming increasingly incorporated in modern space mission design, due in part to the maturation and advancements in camera payloads. Recent advances in computer vision and artificial intelligence have significantly enhanced the capability of vision-based systems, making them increasingly viable for autonomous navigation in complex and variable environments such as the lunar surface. Moreover, vision-based navigation enables robust localisation when traditional radiometric tracking alone is insufficient. Terrain absolute navigation (TAN) is a vision-based technique wherein a spacecraft estimates its six degrees of freedom (6DoF) pose, consisting of position and orientation, by matching observed terrain features against a pre-loaded map of the targeted planetary bodies [5]. TAN has been successfully demonstrated in operational
+space missions, notably during the OSIRIS-REx sample-return mission [6], where it enabled precise navigation during proximity operations around the asteroid Bennu.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{abc5.jpg}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{Analysis}\label{sec2}
+Significant progress has been made in CDAs developed
+using machine learning approaches, where they have
+exhibited superior performance over classical algorithms
+[16, 22]. Woicke et al. [16] demonstrated the superior
+performance of a supervised learning-based CDA over
+five handcrafted CDAs. Meanwhile, Downes et al. [20]
+proposed LunarNet, a convolutional neural network
+(CNN)-based CDA, displaying robustness to noise and
+illumination conditions in lunar images. LunarNet
+reinforces the superior performance of deep learning-based approaches over traditional image processing
+techniques. Additionally, they demonstrated that
+knowledge learned from DEMs can be transferred to
+optical images.
+Despite these advancements, data availability remains a
+major bottleneck for training deep learning-based CDAs.
+There are relatively few real lunar image datasets suitable
+for supervised learning. Notably, datasets collected by the
+lunar reconnaissance orbiter (LRO) narrow-angle camera
+(NAC) and wide-angle camera (WAC) [30] are primarily
+composed of nadir-viewing images captured under well-lit
+conditions, limiting their usefulness for training models
+intended for more varied lunar mapping scenarios.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{abc5.1.jpg}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{CRESENT+}
+CRESENT+ is an existing image dataset, emulating
+some of the expected conditions of a lunar mapping
+mission [35]. Using PANGU, a state-of-the-art planetary
+surface simulation software, images were rendered at an
+altitude of 100 km above one of four high-resolution lunar
+DEMs [32], each with latitude and longitude dimensions
+of 45◦
+. The original aim of CRESENT+ was to provide an
+extensive dataset of well-illuminated lunar surface images
+at viewing angles ranging from 20◦
+to 65◦ off-nadir, in
+increments of 5◦
+. As CRESENT+ provides the ground
+truth pose of each image, ground truth imaged crater
+locations can be obtained by projecting craters from a
+crater catalogue (see Section 3.3).
+We trained our CDA exclusively on the CRESENT+
+dataset to assess its performance when exposed to
+unseen and more challenging lunar terrains presented
+in CRESENT-365. Since CRESENT+ consists primarily
+of images captured under well-illuminated conditions, we
+applied data augmentation during training to simulate
+both extremely bright and dark imaging scenarios (see
+Section 4.1.1). In parallel, evaluating on the CRESENT+
+testing set allows us to specifically examine the behaviour
+of the proposed pipeline under varying oblique viewing
+angles, providing insight into its suitability for lunar
+mapping missions.
+
+\section{Crater Catalogue}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{abc5.2.jpg}
+    \label{fig:placeholder}
+\end{figure}
+
+To train our CDA and evaluate the performance of our
+CBN pipeline, the ground truth crater correspondences
+of the CRESENT+ and CRESENT-365 datasets are
+required. As both of these datasets contain images of the
+real lunar surface, a lunar crater catalogue can be used
+to obtain these correspondences.
+Robbins’ crater catalogue is one of the most extensive
+lunar crater catalogues to date, detailing over 1 million
+craters [11]. Each crater in the catalogue is parameterised
+by its composition and location. Provided an image
+and a corresponding ground truth pose, craters from
+the catalogue can be projected onto the image plane
+using Eq. (9), yielding ground truth imaged craters.
+While Robbins’ catalogue is extensive, it is not complete,
+meaning that every crater from an image of the lunar
+surface will not necessarily have a corresponding crater
+in the catalogue, which may affect the CID component
+of the pipeline.
+Another drawback of this catalogue is that the crater
+rim height is not provided. Without this information,
+crater discs are projected assuming a perfectly spherical
+lunar model, which causes misalignment of the projected
+crater rims with the true crater rims (see Fig. 6(a)).
+This misalignment will affect all components of the CBN
+pipeline, including the CDA training process. For this
+reason, we modify the crater catalogue by adjusting
+the centre location of each crater to account for the
+median rim height of the crater. This information was
+obtained by querying the corresponding lunar DEM at
+each crater location. This correction process enabled
+many crater rims to align well with the true imaged
+crater rim locations, contributing to a higher quality
+ground truth correspondence
+
+\section{Results}\label{sec3}
+
+Evaluated on CRESENT+ across off-nadir angles from $20^\circ$ to $65^\circ$, STELLA-core achieves a median position error of 315.89 m, median surface error of 189.97 m, and consistent $0.01^\circ$ angular error without degradation at steep oblique angles. On the far more demanding year-long CRESENT-365 benchmark (15,283 images), standalone crater detection drops from an F1 score of 0.71 to 0.27 due to extreme illumination and unseen terrain. An ablation study establishes that requiring at least six inlier crater correspondences (STELLA-core-6) balances accuracy and coverage. Integrating batch orbit determination in STELLA-OD reduces average position error by 68.6\% compared to STELLA-core (down to 947.17 m) and average surface error by 63.7\% (to 900.00 m), outperforming the $\sim 6.7$ km baseline of radio ranging while highlighting low-crater Lunar Maria regions where optical navigation struggles.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{abc5.3.jpg}
+    \label{fig:placeholder}
+\end{figure}
+
+\section*{Conclusion}\label{sec4}
+This study establishes STELLA as the first comprehensive crater-based navigation framework engineered specifically for long-duration lunar orbital mapping. Alongside the CRESENT-365 benchmark dataset, the authors demonstrate that combining deep crater segmentation, descriptor-less full-catalogue matching, ellipse-based pose optimization, and batch orbit determination overcomes the severe viewpoint and lighting challenges of global lunar campaigns. Across 15,283 simulated orbital images, STELLA consistently delivers metre-level positioning and sub-degree attitude accuracy without relying on continuous Earth-based communication links. Moreover, spatial performance mapping reveals that smooth, sparsely cratered Lunar Maria regions and extreme solar angles ($80^\circ$--$90^\circ$) significantly degrade optical pose reliability. These findings provide an essential operational baseline and mission-planning guide for scheduling autonomous optical navigation in future lunar mapping spacecraft.
+
+\begin{thebibliography}{8}
+
+\bibitem{mcleod2026stella}
+McLeod, S., Chng, C.-K., Rodda, M., Chin, T.-J.: AI-enabled crater-based navigation for lunar mapping. Astrodynamics \textbf{10}(3), 483--505 (2026). \doi{10.1007/s42064-025-0294-0}
+
+\bibitem{mcleod2026primitives}
+McLeod, S., Chng, C.-K., Chin, T.-J.: Evaluating geometric primitives for crater-based pose estimation. Acta Astronautica \textbf{238}, 1311--1325 (2026)
+
+\bibitem{chng2024pecan}
+Chng, C.-K., McLeod, S., Rodda, M., Chin, T.-J.: Crater identification by perspective cone alignment. Acta Astronautica \textbf{224}, 1--16 (2024)
+
+\bibitem{robbins2019catalogue}
+Robbins, S.J.: A new global database of lunar impact craters $>1\text{--}2\text{ km}$: 1. Crater locations and sizes, comparisons with published databases, and global analysis. Journal of Geophysical Research: Planets \textbf{124}(4), 871--892 (2019)
+
+\bibitem{he2017maskrcnn}
+He, K., Gkioxari, G., Doll{\'a}r, P., Girshick, R.: Mask R-CNN. In: Proceedings of the IEEE International Conference on Computer Vision (ICCV), pp. 2980--2988 (2017)
+
+\end{thebibliography}
+\end{document}
