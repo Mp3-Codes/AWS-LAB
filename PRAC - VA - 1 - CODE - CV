@@ -1,0 +1,145 @@
+\documentclass[10pt,a4paper]{article}
+
+% Packages
+\usepackage[margin=0.65in]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+
+% Colors
+\definecolor{navy}{HTML}{17365D}
+\definecolor{blue}{HTML}{2874A6}
+\definecolor{gray}{HTML}{555555}
+
+% Formatting
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\titleformat{\section}
+{\large\bfseries\color{navy}}
+{}{0em}{}[\titlerule]
+
+\titlespacing{\section}{0pt}{10pt}{5pt}
+
+\setlist[itemize]{
+    leftmargin=18pt,
+    itemsep=2pt,
+    topsep=2pt
+}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue
+}
+
+\begin{document}
+
+%---------------- HEADER ----------------
+
+\begin{center}
+    {\Huge \textbf{\color{navy} AAYUSH SRIVASTAVA}}\\[6pt]
+
+    {\large B.Tech Student | Computer Science and Engineering}\\[7pt]
+
+    \faPhone\ +91 9718722857
+    \quad
+    \faEnvelope\
+    \href{mailto:aayushsrivastava98304@gmail.com}
+    {aayushsrivastava98304@gmail.com}
+\end{center}
+
+\vspace{3pt}
+
+%---------------- PROFILE ----------------
+
+\section*{PROFILE}
+
+First-year B.Tech Computer Science and Engineering student at Symbiosis Institute of Technology, Nagpur, with strong interests in software development, generative AI, and creative media. Eager to build practical technical solutions while combining analytical problem-solving with artistic expression.
+
+%---------------- EDUCATION ----------------
+
+\section*{EDUCATION}
+
+\textbf{Symbiosis Institute of Technology, Nagpur}\\
+B.Tech in Computer Science and Engineering
+
+\vspace{4pt}
+
+\textbf{Ryan International School, Vasant Kunj, New Delhi}\\
+Higher Secondary Education
+
+%---------------- SKILLS ----------------
+
+\section*{TECHNICAL AND CREATIVE SKILLS}
+
+\begin{itemize}
+    \item Programming \& Generative AI Application Development
+    \item Music Production \& Guitar
+    \item Hindustani Classical Vocals
+    \item Video Editing
+\end{itemize}
+
+%---------------- PROJECTS ----------------
+
+\section*{PROJECTS AND RESEARCH}
+
+\begin{itemize}
+    \item \textbf{AI-Driven Lunar Crater Identification for Navigation:}
+    Explored automated crater detection and surface mapping concepts for autonomous spacecraft navigation.
+
+    \item \textbf{Machine Learning Paradigms and Architectures:}
+    Co-authoring a technical report examining core machine learning models, training paradigms, and architectural trade-offs.
+\end{itemize}
+
+%---------------- ACHIEVEMENTS ----------------
+
+\section*{ACHIEVEMENTS AND ACTIVITIES}
+
+\begin{itemize}
+    \item \textbf{Euphony -- Atharv Ranbhoomi '26 (IIM Indore):}
+    Secured 1st place in the music competition as part of the duet team \textit{Riwaayat Unbound}.
+
+    \item \textbf{Solo \& Duet Singing:}
+    Active performer across inter-college cultural fests and competitive music stages.
+\end{itemize}
+
+%---------------- HOBBIES ----------------
+
+\section*{HOBBIES AND INTERESTS}
+
+\begin{itemize}
+    \item Music Production \& Singing
+    \item Playing Guitar
+    \item Video Editing \& Building AI Apps
+\end{itemize}
+
+%---------------- CAREER OBJECTIVE ----------------
+
+\section*{CAREER OBJECTIVE}
+
+To strengthen my foundations in computer science and artificial intelligence, build impactful software and AI-driven projects, and grow into a versatile engineer and creator.
+
+%---------------- DATE AND SIGNATURE ----------------
+
+\vspace{12pt}
+
+\begin{flushright}
+    \textbf{Date:} \underline{\hspace{3cm}}\\[22pt]
+
+    \textbf{Signature:}\\[18pt]
+
+    \textbf{Aayush Srivastava}
+\end{flushright}
+
+\vfill
+
+\begin{center}
+    {\small\color{gray}
+    \textit{Thank you for considering my profile.}}
+\end{center}
+
+\end{document}
