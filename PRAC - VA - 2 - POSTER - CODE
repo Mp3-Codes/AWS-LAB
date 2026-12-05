@@ -1,0 +1,233 @@
+\documentclass[10pt,a3paper,landscape]{article}
+
+\usepackage[margin=1cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{lmodern}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.5cm}
+\setlist[itemize]{leftmargin=*,nosep}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Colors
+\definecolor{navy}{RGB}{15,40,75}
+\definecolor{teal}{RGB}{0,130,140}
+\definecolor{lightblue}{RGB}{225,240,248}
+\definecolor{lightgray}{RGB}{245,247,250}
+
+% Section box
+\newtcolorbox{mybox}[1]{
+    colback=lightgray,
+    colframe=teal,
+    title=\textbf{#1},
+    coltitle=white,
+    colbacktitle=navy,
+    fonttitle=\large,
+    boxrule=1pt,
+    arc=3mm,
+    left=3mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm,
+    before skip=3mm,
+    after skip=3mm
+}
+
+\begin{document}
+
+% TITLE
+\begin{tcolorbox}[
+    colback=navy,
+    colframe=navy,
+    arc=3mm,
+    center title
+]
+\centering
+{\color{white}\Huge\bfseries MOON SURFACE MAPPING UTILIZING AI-DRIVEN CRATER IDENTIFICATION FOR NAVIGATION}\\[3mm]
+{\color{white}\Large Autonomous Lunar Terrain Localization via Deep Crater Detection}\\[3mm]
+{\color{white}\large Aayush Srivastava}\\[2mm]
+{\color{white}\normalsize B.Tech CSE, Symbiosis Institute of Technology, Nagpur}
+\end{tcolorbox}
+
+\vspace{2mm}
+
+\begin{multicols}{3}
+
+% COLUMN 1
+\begin{mybox}{1. INTRODUCTION}
+Autonomous lunar navigation requires reliable
+terrain awareness when ground communication
+is delayed or unavailable.
+
+Impact craters serve as persistent natural
+landmarks across the lunar surface. AI-driven
+crater identification enables automated
+mapping and position estimation for landers
+and rovers.
+\end{mybox}
+
+\begin{mybox}{2. BACKGROUND AND ANALYSIS}
+Conventional spacecraft localization relies
+heavily on inertial sensors and manual
+landmark matching.
+
+Modern computer vision and AI techniques
+support automated planetary mapping:
+\begin{itemize}
+    \item Convolutional Neural Networks (CNNs)
+    \item Object Detection \& Semantic Segmentation
+    \item Digital Elevation Model (DEM) Analysis
+\end{itemize}
+
+AI-based crater detection can improve
+scalability across large orbital and descent
+datasets.
+\end{mybox}
+
+\begin{mybox}{3. LITERATURE REVIEW}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{3.2cm}|p{3.2cm}|}
+\hline
+\rowcolor{lightblue}
+\textbf{Study / Mission} & \textbf{Main Focus}\\
+\hline
+LRO / NAC Datasets &
+High-resolution lunar imagery and topography\\
+\hline
+Chandrayaan-2 / 3 &
+Lunar surface imaging, hazard detection, and landing navigation\\
+\hline
+Deep Crater Detectors &
+Automated crater rim detection and catalog generation\\
+\hline
+\end{tabular}
+\end{mybox}
+
+% COLUMN 2
+\begin{mybox}{4. METHODOLOGY}
+The AI-driven lunar crater mapping and
+navigation pipeline follows these stages:
+
+\vspace{3mm}
+\centering
+\begin{tikzpicture}[
+    node distance=8mm,
+    every node/.style={
+        draw=teal,
+        fill=lightblue,
+        rounded corners,
+        minimum width=5cm,
+        minimum height=8mm,
+        align=center,
+        font=\small\bfseries
+    },
+    arrow/.style={-{Stealth},thick,teal}
+]
+\node (a) {Lunar Imagery \& DEM Input};
+\node (b) [below=of a] {Preprocessing \& Normalization};
+\node (c) [below=of b] {AI Crater Detection Model};
+\node (d) [below=of c] {Crater Catalog \& Matching};
+\node (e) [below=of d] {Navigation \& Pose Estimation};
+
+\draw[arrow] (a)--(b);
+\draw[arrow] (b)--(c);
+\draw[arrow] (c)--(d);
+\draw[arrow] (d)--(e);
+\end{tikzpicture}
+
+\vspace{3mm}
+\raggedright
+Raw elevation and optical data are
+preprocessed, passed through an AI model
+to detect craters, and matched against
+reference maps for navigation.
+\end{mybox}
+
+\begin{mybox}{5. RESULT}
+The framework outlines how AI-assisted
+crater identification supports autonomous
+lunar mapping and navigation.
+
+\begin{itemize}
+    \item Automates identification of surface craters across varied terrain.
+    \item Provides structured geometric features for map matching.
+    \item Supports vision-based relative navigation concepts.
+\end{itemize}
+
+\textbf{Note:} Quantitative mission accuracy,
+latency benchmarks, and flight telemetry
+validation depend on the target dataset and
+onboard hardware configuration.
+\end{mybox}
+
+% COLUMN 3
+\begin{mybox}{6. APPLICATIONS}
+Key applications include:
+
+\begin{itemize}
+    \item Autonomous lunar lander descent guidance
+    \item Rover terrain-relative navigation
+    \item Global and regional lunar crater cataloging
+    \item Safe landing site and hazard assessment
+    \item Multi-mission surface map alignment
+    \item Planetary robotics simulation and testing
+\end{itemize}
+\end{mybox}
+
+\begin{mybox}{7. DISCUSSION}
+AI-driven crater mapping faces challenges from
+extreme lighting angles, long shadows,
+overlapping craters, and degraded rims.
+
+Robust training data, sensor fusion, and
+compute-efficient models are essential for
+reliable operation in space environments.
+\end{mybox}
+
+\begin{mybox}{8. CONCLUSION}
+Combining AI-driven crater identification
+with lunar surface mapping offers a
+promising approach for autonomous
+navigation.
+
+Continued advances in dataset diversity,
+shadow resilience, and onboard efficiency
+will strengthen future lunar missions.
+\end{mybox}
+
+\begin{mybox}{9. REFERENCES}
+\footnotesize
+[1] Robinson, M. S. et al. (2010).
+Lunar Reconnaissance Orbiter Camera (LROC)
+instrument overview. \textit{Space Science Reviews},
+150, 81--124.
+
+\vspace{2mm}
+[2] Silburt, A. et al. (2019).
+Lunar crater identification via deep
+learning. \textit{Icarus}, 317, 27--38.
+
+\vspace{2mm}
+[3] ISRO Chandrayaan Mission Archives.
+Lunar surface imaging and terrain-relative
+navigation studies.
+\end{mybox}
+
+\end{multicols}
+
+\vfill
+\begin{center}
+{\color{navy}\small\bfseries
+MOON SURFACE MAPPING UTILIZING AI-DRIVEN CRATER IDENTIFICATION FOR NAVIGATION}
+\end{center}
+
+\end{document}
