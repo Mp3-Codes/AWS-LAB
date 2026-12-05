@@ -1,0 +1,36 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} % Times New Roman style academic font matching the sample
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{AWS PRACTICAL 12}} \\[0.4em]
+    {\normalsize \textbf{PEER REVIEW ON ``MOON SURFACE MAPPING UTILIZING AI-DRIVEN CRATER IDENTIFICATION FOR NAVIGATION''}} \\[0.2em]
+    {\normalsize \textbf{Aayush Srivastava}}
+\end{center}
+
+\vspace{1.2em}
+
+\section{\textbf{REVIEWER 1}}
+
+\begin{enumerate}[label=\arabic*., itemsep=0.5em, topsep=0.5em]
+    \item Experimental validation on real-time lunar landing telemetry is lacking, so the claimed navigation accuracy is not backed up by flight-grade results.
+    \item The paper offers no clear side-by-side comparison between the proposed AI-driven crater detection model and traditional optical or LiDAR-based terrain relative navigation methods.
+    \item Suitable benchmarking metrics such as Intersection over Union (IoU), false-positive crater detection rates, and localization drift per kilometer are not adequately reported.
+    \item Deep learning architectures used for crater detection (such as YOLO, U-Net, or Mask R-CNN) are described too briefly and require a fuller architectural explanation.
+    \item The paper should describe in more depth how raw Digital Elevation Models (DEM) and multi-angle orbital imagery are preprocessed and normalized before model inference.
+    \item The impact of extreme lunar illumination variations, harsh shadows, and low sun-elevation angles on crater boundary detection accuracy has not been properly addressed.
+    \item The challenge of overlapping, nested, and heavily degraded craters causing false detections or missed matches has been left out of the discussion.
+    \item It is unclear how the mapping algorithm scales across varying lunar terrains, such as high-density cratered highlands versus relatively flat lunar maria.
+    \item The paper does not clearly state the onboard computational overhead, latency, and radiation-hardened hardware requirements needed to run the AI model in real time on a spacecraft.
+    \item Real-world case studies testing the pipeline on actual mission datasets from Chandrayaan-2/3, LRO (Lunar Reconnaissance Orbiter), or Kaguya are limited.
+    \item Potential failure modes and fallback navigation protocols when the rover or lander encounters featureless terrain or dust plumes deserve greater attention.
+    \item Standardization of global lunar coordinate reference frames and cross-mission map alignment issues are not thoroughly covered.
+    \item The paper would benefit from clearer future research directions, including sensor fusion with inertial measurement units (IMUs) and concrete suggestions for onboard model optimization.
+\end{enumerate}
+
+\end{document}
