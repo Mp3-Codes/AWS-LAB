@@ -1,0 +1,31 @@
+\documentclass{article}
+
+\title{Practical 1 \\ Ragas, Acoustics, and Modern Music Production}
+\author{Aayush Srivastava \\
+PRN: 26070521100 \\
+Symbiosis Institute of Technology, Nagpur}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Aim}
+To understand the connection between melodic structures in music, sound acoustics, and modern digital sound engineering.
+
+\section{Overview of Music Structure and Sound}
+Music combines structured pitch patterns, rhythm, and physical sound waves to convey emotion and mood across styles and cultures. Whether performed acoustically in a concert hall or shaped inside a studio, musical expression depends on both artistic intent and how sound behaves in space.
+
+\subsection{Melodic Frameworks and Rhythm}
+Melodic systems organize notes into distinct scales and phrases that evoke specific moods or times of day, while rhythmic cycles provide structure, momentum, and interplay between melody and percussion. Mastering phrasing, microtonal inflection, and timing gives a performance its character and emotional depth.
+
+\subsection{Sound Acoustics and Timbre}
+Sound travels as pressure waves characterized by frequency (pitch), amplitude (loudness), and harmonic overtones that create timbre—the distinct tonal color of a voice or instrument. Room reflections, resonance, and instrument construction also shape how clearly notes blend or project to listeners.
+
+\subsection{Recording, Mixing, and Spatial Design}
+Modern music production captures acoustic and electronic sources through microphones and audio interfaces, then balances levels, equalization, compression, and reverb in a mixing environment. Thoughtful arrangement and spatial mixing preserve musical clarity while adapting recordings for headphones, speakers, and live stages.
+
+\section*{Conclusion}
+Successfully reviewed how melodic and rhythmic frameworks, acoustic principles, and studio production techniques work together in music.
+
+\end{document}
